@@ -1,0 +1,117 @@
+zabbix_export:
+  version: '7.0'
+  media_types:
+    - name: N8N-PROBLEMA
+      type: SCRIPT
+      script_name: n8n_webhook.sh
+      parameters:
+        - sortorder: '0'
+          value: '{ALERT.SENDTO}'
+        - sortorder: '1'
+          value: '{EVENT.OPDATA}'
+        - sortorder: '2'
+          value: '{EVENT.SEVERITY}'
+        - sortorder: '3'
+          value: '{EVENT.TIME}'
+        - sortorder: '4'
+          value: '{EVENT.DATE}'
+        - sortorder: '5'
+          value: '{ITEM.NAME}'
+        - sortorder: '6'
+          value: '{HOST.NAME}'
+        - sortorder: '7'
+          value: '{HOST.CONN}'
+        - sortorder: '8'
+          value: '{ITEM.ID}'
+        - sortorder: '9'
+          value: '{EVENT.NAME}'
+        - sortorder: '10'
+          value: '{EVENT.RECOVERY.TIME}'
+        - sortorder: '11'
+          value: '{EVENT.RECOVERY.DATE}'
+      message_templates:
+        - event_source: TRIGGERS
+          operation_mode: PROBLEM
+          subject: '❌ PROBLEMA DETECTADO ❌'
+          message: |
+            ❌ PROBLEMA DETECTADO ❌
+            
+            Evento: {EVENT.NAME}
+            Host: {HOST.NAME} ({HOST.CONN})
+            Severidade: {EVENT.SEVERITY}
+            Status: {EVENT.OPDATA}
+            
+            Data/Hora: {EVENT.DATE} {EVENT.TIME}
+            ID Item: {ITEM.ID}
+            Item: {ITEM.NAME}
+        - event_source: TRIGGERS
+          operation_mode: RECOVERY
+          subject: '✅ PROBLEMA RESOLVIDO ✅'
+          message: |
+            ✅ PROBLEMA RESOLVIDO ✅
+            
+            Evento: {EVENT.NAME}
+            Host: {HOST.NAME} ({HOST.CONN})
+            Severidade: {EVENT.SEVERITY}
+            
+            Resolvido em: {EVENT.RECOVERY.DATE} {EVENT.RECOVERY.TIME}
+            Duração: {EVENT.AGE}
+            ID Item: {ITEM.ID}
+            Item: {ITEM.NAME}
+    - name: N8N-RESOLVIDO
+      type: SCRIPT
+      script_name: n8n_webhookr.sh
+      parameters:
+        - sortorder: '0'
+          value: '{ALERT.SENDTO}'
+        - sortorder: '1'
+          value: '{EVENT.OPDATA}'
+        - sortorder: '2'
+          value: '{EVENT.SEVERITY}'
+        - sortorder: '3'
+          value: '{EVENT.TIME}'
+        - sortorder: '4'
+          value: '{EVENT.DATE}'
+        - sortorder: '5'
+          value: '{ITEM.NAME}'
+        - sortorder: '6'
+          value: '{HOST.NAME}'
+        - sortorder: '7'
+          value: '{HOST.CONN}'
+        - sortorder: '8'
+          value: '{ITEM.ID}'
+        - sortorder: '9'
+          value: '{EVENT.NAME}'
+        - sortorder: '10'
+          value: '{EVENT.RECOVERY.TIME}'
+        - sortorder: '11'
+          value: '{EVENT.RECOVERY.DATE}'
+      message_templates:
+        - event_source: TRIGGERS
+          operation_mode: PROBLEM
+          subject: '❌ PROBLEMA DETECTADO ❌'
+          message: |
+            ❌ PROBLEMA DETECTADO ❌
+            
+            Evento: {EVENT.NAME}
+            Host: {HOST.NAME} ({HOST.CONN})
+            Severidade: {EVENT.SEVERITY}
+            Status: {EVENT.OPDATA}
+            
+            Data/Hora: {EVENT.DATE} {EVENT.TIME}
+            ID Item: {ITEM.ID}
+            Item: {ITEM.NAME}
+        - event_source: TRIGGERS
+          operation_mode: RECOVERY
+          subject: '✅ PROBLEMA RESOLVIDO ✅'
+          message: |
+            ✅ PROBLEMA RESOLVIDO ✅
+            
+            Evento: {EVENT.NAME}
+            Host: {HOST.NAME} ({HOST.CONN})
+            Severidade: {EVENT.SEVERITY}
+            
+            Resolvido em: {EVENT.RECOVERY.DATE} {EVENT.RECOVERY.TIME}
+            Duração: {EVENT.AGE}
+            ID Item: {ITEM.ID}
+            Item: {ITEM.NAME}
