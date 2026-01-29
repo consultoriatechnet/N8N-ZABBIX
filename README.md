@@ -65,9 +65,9 @@ Operações: enviar via media type N8N (apontando para o script de resolução)
 5. Configurar Workflow no N8N
 No N8N você já tem os webhooks criados:
 
-Problema → https://n8n.consultoriatechnet.online/webhook/4b187bce-ac2c-4df2-9062-990a3fbfbf42
+Problema → https://n8n.exemplo.com/webhook/4b187bce-ac2c-4df2-9062-990a3fbfbf42
 
-Resolução → https://n8n.consultoriatechnet.online/webhook/dff09fbb-ed6f-410b-900d-f6eb395b5001
+Resolução → https://n8n.exemplo.com/webhook/dff09fbb-ed6f-410b-900d-f6eb395b5001
 
 Cada webhook deve estar conectado a um nó de envio WhatsApp (via API do provedor que você usa, ex: Twilio, 360Dialog, etc).
 
